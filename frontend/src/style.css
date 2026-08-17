@@ -1,0 +1,252 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ================= 设计令牌（CSS Variables，暗/亮切换） ================= */
+:root,
+:root[data-theme='dark'] {
+  --bg-a: #0f172a;
+  --bg-b: #1e293b;
+  --card: rgba(255, 255, 255, 0.05);
+  --card-strong: rgba(255, 255, 255, 0.08);
+  --card-border: rgba(255, 255, 255, 0.12);
+  --card-hover: rgba(255, 255, 255, 0.1);
+  --text-1: #ffffff;
+  --text-2: rgba(255, 255, 255, 0.7);
+  --text-3: rgba(255, 255, 255, 0.45);
+  --primary: #3b82f6;
+  --accent: #10b981;
+  --highlight: #f59e0b;
+  --primary-glow: rgba(59, 130, 246, 0.35);
+  --track: rgba(255, 255, 255, 0.12);
+  --blur: blur(20px);
+  --particle: rgba(96, 165, 250, 0.55);
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --bg-a: #eff6ff;
+  --bg-b: #dbeafe;
+  --card: rgba(255, 255, 255, 0.6);
+  --card-strong: rgba(255, 255, 255, 0.78);
+  --card-border: rgba(30, 64, 175, 0.14);
+  --card-hover: rgba(255, 255, 255, 0.9);
+  --text-1: #0f172a;
+  --text-2: rgba(15, 23, 42, 0.75);
+  --text-3: rgba(15, 23, 42, 0.45);
+  --primary: #2563eb;
+  --accent: #059669;
+  --highlight: #d97706;
+  --primary-glow: rgba(37, 99, 235, 0.22);
+  --track: rgba(15, 23, 42, 0.12);
+  --blur: blur(20px);
+  --particle: rgba(37, 99, 235, 0.4);
+  color-scheme: light;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: 'Noto Sans SC', 'Inter', -apple-system, BlinkMacSystemFont,
+    'Segoe UI', 'Microsoft YaHei', sans-serif;
+  background: linear-gradient(160deg, var(--bg-a), var(--bg-b)) fixed;
+  color: var(--text-1);
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+code,
+.mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* ================= 毛玻璃卡片 ================= */
+.glass {
+  background: var(--card);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  border: 1px solid var(--card-border);
+  border-radius: 1.25rem;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.glass-hover {
+  transition:
+    transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.3s ease,
+    background 0.3s ease;
+}
+.glass-hover:hover {
+  transform: translateY(-4px);
+  background: var(--card-hover);
+  box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.55);
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, #60a5fa, #34d399, #fbbf24);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ================= 动画 ================= */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes char-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.9);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 var(--primary-glow);
+  }
+  70% {
+    box-shadow: 0 0 0 14px rgba(59, 130, 246, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.breathing {
+  animation: pulse-ring 2s infinite;
+}
+
+/* 按钮涟漪 */
+.btn-ripple {
+  position: relative;
+  overflow: hidden;
+}
+.btn-ripple::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.35) 0, transparent 60%);
+  transform: scale(0);
+  opacity: 0;
+  transition: transform 0.5s, opacity 0.5s;
+}
+.btn-ripple:active::after {
+  transform: scale(2.2);
+  opacity: 1;
+  transition: 0s;
+}
+
+/* 滚动进度条 */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  z-index: 80;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  box-shadow: 0 0 12px var(--primary-glow);
+  transition: width 0.1s linear;
+}
+
+/* 自定义滚动条 */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--track);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* 页面过渡 */
+.fade-page-enter-active,
+.fade-page-leave-active {
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease;
+}
+.fade-page-enter-from {
+  opacity: 0;
+  transform: translateY(16px);
+}
+.fade-page-leave-to {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+/* 打印 */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+  .print-card {
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    background: #fff !important;
+    border: 1px solid #e2e8f0 !important;
+  }
+}

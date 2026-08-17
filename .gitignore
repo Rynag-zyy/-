@@ -1,0 +1,23 @@
+# 忽略敏感配置
+.env
+*.local
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Node
+node_modules/
+dist/
+.vite/
+
+# 数据与日志
+data/
+logs/
+*.db
+*.sqlite3
